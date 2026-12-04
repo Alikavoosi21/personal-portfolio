@@ -483,6 +483,31 @@
 @media (max-width: 720px) {
   .tool-dock-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (max-width: 880px) and (prefers-reduced-motion: no-preference) {
+  .skills-viewport[data-view="ribbon"] {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .skills-viewport[data-view="ribbon"] .skill-cards {
+    display: flex;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: none;
+    padding-inline: max(17px, calc((100vw - 420px) / 2));
+    gap: 14px;
+    perspective: none;
+  }
+  .skills-viewport[data-view="ribbon"] .skill-card {
+    flex: 0 0 min(82vw, 420px);
+    grid-area: auto;
+    animation: none;
+    transform: none;
+    opacity: 1;
+    scroll-snap-align: center;
+  }
+}
 @media (max-width: 600px) {
   .expertise { padding-block-start: 52px; }
   .skills-heading h2, .learning .section-heading h2 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); }
