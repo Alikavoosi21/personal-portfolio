@@ -485,7 +485,7 @@
 }
 @media (max-width: 880px) and (prefers-reduced-motion: no-preference) {
   .skills-viewport[data-view="ribbon"] .skill-cards {
-    --skill-distance: max(1700px, 185cqw);
+    --skill-distance: max(1250px, 145cqw);
   }
 }
 @media (max-width: 600px) {
