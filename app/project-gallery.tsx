@@ -38,12 +38,6 @@ export function ProjectGallery() {
                     <span>خروجی کار</span>
                     <strong>{project.outcome}</strong>
                   </div>
-                  <details className="project-details">
-                    <summary>جزئیات تجربه</summary>
-                    <ul>
-                      {project.details.map(detail => <li key={detail}>{detail}</li>)}
-                    </ul>
-                  </details>
                   {"link" in project && <a className="text-link" href={project.link.url}>{project.link.label}</a>}
                 </article>
               ))}

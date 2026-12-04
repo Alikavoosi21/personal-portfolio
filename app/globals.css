@@ -362,11 +362,7 @@ button { font: inherit; }
 }
 .project-outcome span { font-size: .78rem; font-weight: 720; }
 .project-outcome strong { line-height: 1.65; }
-.project-details { margin-block: .9rem; color: var(--green); }
-.project-details summary { cursor: pointer; font-weight: 750; padding-block: .35rem; }
-.project-details ul { padding-inline-start: 1.3rem; margin-block: .5rem; color: var(--muted); }
-.project-details li + li { margin-block-start: .35rem; }
-.project-details + .text-link { display: inline-block; margin-block-start: .2rem; }
+.project-outcome + .text-link { display: inline-block; margin-block-start: 1rem; }
 .gallery-controls { display: flex; align-items: center; gap: .62rem; margin-block-start: 1.25rem; }
 .arrow-button {
   border-radius: 50%; border: 1px solid var(--green); background: var(--green); color: var(--paper);
