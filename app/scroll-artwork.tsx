@@ -64,7 +64,7 @@ export function ScrollArtwork() {
     function measure() {
       width = surface.clientWidth;
       height = surface.clientHeight;
-      const ratio = Math.min(window.devicePixelRatio || 1, narrow.matches ? 1.75 : 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, narrow.matches ? 1.25 : 2);
       surface.width = Math.round(width * ratio);
       surface.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -169,7 +169,7 @@ export function ScrollArtwork() {
       surface.dataset.cameraTilt = camera.roll.toFixed(2);
 
       for (const frame of frames) {
-        if (!frame.copy) continue;
+        if (!frame.copy || small) continue;
         const entry = frame === next ? ease(.55, .86, progress) : 0;
         const exit = frame === previous ? 1 - ease(.23, .51, progress) : 0;
         const end = frame === previous && !entering

@@ -31,7 +31,7 @@ export function paintBrain(
   const pitch = -.13;
   const cPitch = Math.cos(pitch);
   const sPitch = Math.sin(pitch);
-  const interval = small ? 12 : 6;
+  const interval = small ? 18 : 6;
   const pixel = small ? 1.32 : 1.57;
   const fade = Math.min(1, weight * 1.18);
   const spread = view.scale * view.split;

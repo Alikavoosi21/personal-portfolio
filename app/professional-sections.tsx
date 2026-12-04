@@ -13,6 +13,10 @@ export function SkillsRibbon() {
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(max-width: 600px)").matches) setShowAll(true);
+  }, []);
+
+  useEffect(() => {
     const element = viewport.current;
     if (!element || !("IntersectionObserver" in window)) return;
 

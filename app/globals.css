@@ -492,6 +492,7 @@ button { font: inherit; }
 }
 
 @media (max-width: 600px) {
+  .stage-copy { opacity: 1 !important; transform: none !important; }
   .wrap { width: calc(100% - 34px); }
   .site-header { gap: 9px; }
   .site-name { font-size: .94rem; }
