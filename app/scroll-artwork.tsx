@@ -376,7 +376,7 @@ export function ScrollArtwork() {
     document.fonts.ready.then(() => { if (!asset.signal.aborted) schedule(); });
     schedule();
 
-    fetch("/brain-points.bin", { signal: asset.signal })
+    fetch(`${process.env.NEXT_PUBLIC_ASSET_PREFIX}/brain-points.bin`, { signal: asset.signal })
       .then(response => response.ok ? response.arrayBuffer() : null)
       .then(buffer => {
         if (asset.signal.aborted || !buffer || buffer.byteLength === 0 || buffer.byteLength % 12 !== 0) return;
@@ -386,7 +386,7 @@ export function ScrollArtwork() {
       })
       .catch(() => {});
 
-    fetch("/decision-hand.bin", { signal: asset.signal })
+    fetch(`${process.env.NEXT_PUBLIC_ASSET_PREFIX}/decision-hand.bin`, { signal: asset.signal })
       .then(response => response.ok ? response.arrayBuffer() : null)
       .then(buffer => {
         if (asset.signal.aborted || !buffer || buffer.byteLength % 6 !== 0 || buffer.byteLength < pieceCount * 6) return;

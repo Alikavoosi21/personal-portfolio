@@ -80,7 +80,7 @@ export function ProjectGallery() {
                 <div className="deck-cover" key={project.id} data-position={position} data-art={project.art}>
                   <div className="cover-composition">
                     {"preview" in project ? (
-                      <Image className="cover-preview" src={project.preview} alt="" width={1280} height={720} sizes="(max-width: 600px) 72vw, 400px" />
+                      <Image className="cover-preview" src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX}${project.preview}`} alt="" width={1280} height={720} sizes="(max-width: 600px) 72vw, 400px" />
                     ) : (
                       <div className="cover-motif" aria-hidden="true">
                         <i/><i/><i/><i/><i/>
@@ -88,7 +88,7 @@ export function ProjectGallery() {
                     )}
                   </div>
                   <div className="cover-identity">
-                    {"logo" in project && <Image className="cover-logo" src={project.logo} alt="" width={56} height={56} unoptimized />}
+                    {"logo" in project && <Image className="cover-logo" src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX}${project.logo}`} alt="" width={56} height={56} unoptimized />}
                     <strong><bdi>{project.mark}</bdi></strong>
                   </div>
                 </div>

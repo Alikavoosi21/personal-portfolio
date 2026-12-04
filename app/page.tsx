@@ -41,7 +41,7 @@ export default function Home() {
             </div>
             <figure className="portrait-frame" data-shape-frame>
               <div className="portrait-mat">
-                <Image src="/ali-kavoosi-selected.webp" alt="پرترهٔ علی کاوسی" fill unoptimized preload />
+                <Image src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX}/ali-kavoosi-selected.webp`} alt="پرترهٔ علی کاوسی" fill unoptimized preload />
               </div>
               <figcaption className="portrait-note">
                 علی کاوسی <i aria-hidden="true" />

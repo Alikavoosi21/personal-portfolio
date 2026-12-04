@@ -81,7 +81,7 @@ function ToolDock() {
               onClick={() => setSelected(index)}
             >
               <span className="tool-icon">
-                <Image src={`/tools/${icon}`} alt="" width={30} height={30} unoptimized />
+                <Image src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX}/tools/${icon}`} alt="" width={30} height={30} unoptimized />
               </span>
               <bdi lang="en">{name}</bdi>
             </button>

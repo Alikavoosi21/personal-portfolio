@@ -1,12 +1,12 @@
 @font-face {
   font-family: Arad;
-  src: url("/fonts/AradVF.woff2") format("woff2");
+  src: url("../public/fonts/AradVF.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Ario;
-  src: url("/fonts/Ario.woff2") format("woff2");
+  src: url("../public/fonts/Ario.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
