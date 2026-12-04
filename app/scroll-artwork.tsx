@@ -60,6 +60,8 @@ export function ScrollArtwork() {
     let width = 0;
     let height = 0;
     let needsMeasurement = true;
+    let visualScroll = window.scrollY;
+    let lastFrameTime = 0;
 
     function measure() {
       width = surface.clientWidth;
@@ -113,11 +115,25 @@ export function ScrollArtwork() {
       context.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
     }
 
-    function draw() {
+    function draw(timestamp: number) {
       request = 0;
       if (needsMeasurement) measure();
       if (!width || !height || !frames.length) return;
-      const scrollCenter = window.scrollY + height / 2;
+      const targetScroll = window.scrollY;
+      const delta = Math.min(50, Math.max(0, timestamp - (lastFrameTime || timestamp)));
+      lastFrameTime = timestamp;
+      const gap = targetScroll - visualScroll;
+      if (motion.matches || Math.abs(gap) > height * 1.5 || Math.abs(gap) < .3) {
+        visualScroll = targetScroll;
+      } else {
+        visualScroll += gap * (1 - Math.exp(-delta / 95));
+      }
+      if (Math.abs(targetScroll - visualScroll) >= .3) {
+        request = window.requestAnimationFrame(draw);
+      } else {
+        lastFrameTime = 0;
+      }
+      const scrollCenter = visualScroll + height / 2;
       const activeIndex = frames.findIndex(frame => frame.scrollCenter > scrollCenter);
       const previous = frames[Math.max(0, activeIndex < 0 ? frames.length - 1 : activeIndex - 1)];
       const next = frames[activeIndex < 0 ? frames.length - 1 : activeIndex];
@@ -373,6 +389,8 @@ export function ScrollArtwork() {
     }
 
     function resize() {
+      visualScroll = window.scrollY;
+      lastFrameTime = 0;
       needsMeasurement = true;
       schedule();
     }
