@@ -81,6 +81,7 @@ export function ScrollArtwork() {
         const scaleX = name === "closing" || name === "hero" ? box.width / 2
           : splitStage.has(name) ? anatomyRadius
           : name === "behavior" ? Math.min(box.width * .47, box.height * .64)
+          : name === "marketing" && narrow.matches ? Math.min(box.width * .46, box.height * .9)
           : name === "value" ? box.width * .49
           : name === "product" ? Math.min(box.width * .47, box.height * 1.25)
           : radius;
@@ -260,6 +261,14 @@ export function ScrollArtwork() {
 
       const anatomy = brain ? weight("experience") + weight("insight") : 0;
       if (anatomy > .02 && brain) {
+        context.save();
+        if (small && weight("experience") > weight("insight")) {
+          const copy = frames.find(frame => frame.name === "experience")?.copy;
+          const lowerEdge = Math.max(0, copy?.getBoundingClientRect().bottom ?? height);
+          context.beginPath();
+          context.rect(-width, lowerEdge + 12, width * 3, height * 2);
+          context.clip();
+        }
         const scatter = splitStage.has(previous.name) ? next : previous;
         const shapeFrame = splitStage.has(previous.name) && splitStage.has(next.name)
           ? { x, y, scaleX: mix(previous.scaleX, next.scaleX, amount) }
@@ -279,6 +288,7 @@ export function ScrollArtwork() {
           scaleY: scatter.scaleY,
           points: scatter.name === "hero" ? heroScatter : shapeFor(scatter.name),
         }, anatomy * (1 - dissolve), width < 560);
+        context.restore();
       }
 
       if (anatomy >= .999) {

@@ -233,7 +233,7 @@ export const tools = [
   { name: "Power BI", icon: "powerbi.png", use: "ساخت داشبورد و پایش شاخص‌های فروش و بازاریابی." },
   { name: "Python", icon: "python.svg", use: "آماده‌سازی داده و بررسی الگوهای رفتار مشتری." },
   { name: "Codex", icon: "openai.png", use: "پیاده‌سازی و بررسی جریان‌های اپ و ایجنت." },
-  { name: "Google AI Studio", icon: "aistudio.png", use: "آزمایش مدل و بررسی پاسخ‌ها با نمونه‌ورودی‌های کاربر." },
+  { name: "Antigravity", icon: "antigravity.png", use: "ساخت و توسعهٔ محصول با کمک هوش مصنوعی." },
   { name: "Claude", icon: "claude.svg", use: "پرداخت متن و بررسی جریان‌ها در نمونهٔ اولیهٔ محصول." },
   { name: "Higgsfield", icon: "higgsfield.png", use: "تولید ویدئو و محتوای تصویری با هوش مصنوعی." },
 ] as const;

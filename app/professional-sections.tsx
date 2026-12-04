@@ -64,9 +64,7 @@ export function SkillsRibbon() {
 }
 
 function ToolDock() {
-  const [selected, setSelected] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
-  const activeTool = tools[hovered ?? selected];
 
   return (
     <div className="tool-dock wrap" id="tools">
@@ -74,29 +72,21 @@ function ToolDock() {
       <ul className="tool-dock-list" aria-label="ابزارهای اصلی" onPointerLeave={() => setHovered(null)}>
         {tools.map(({ name, icon }, index) => (
           <li key={name}>
-            <button
-              type="button"
-              aria-pressed={selected === index}
-              aria-controls="tool-description"
+            <div
+              className="tool-item"
               data-emphasis={hovered === null ? undefined : Math.abs(index - hovered)}
               onPointerEnter={event => {
                 if (event.pointerType === "mouse") setHovered(index);
               }}
-              onClick={() => setSelected(index)}
             >
               <span className="tool-icon">
                 <Image src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX}/tools/${icon}`} alt="" width={30} height={30} unoptimized />
               </span>
               <bdi lang="en">{name}</bdi>
-            </button>
+            </div>
           </li>
         ))}
       </ul>
-      <p className="tool-description" id="tool-description">
-        <bdi lang="en">{activeTool.name}</bdi>
-        <span>{activeTool.use}</span>
-      </p>
-      <p className="visually-hidden" role="status">{tools[selected].use}</p>
     </div>
   );
 }

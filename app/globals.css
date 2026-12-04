@@ -477,7 +477,7 @@ button { font: inherit; }
     max-width: 360px;
     background: radial-gradient(ellipse, #132820 54%, #132820ed 78%, #13282000 100%);
   }
-  .stage--marketing .shape-frame { height: clamp(160px, 22svh, 200px); }
+  .stage--marketing .shape-frame { height: clamp(230px, 34svh, 310px); }
   .stage--closing { min-block-size: 100svh; }
   .stage--closing .stage-copy { width: min(100% - 14px, 620px); }
   .stage--closing .stage-copy::before {

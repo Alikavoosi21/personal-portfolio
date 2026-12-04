@@ -296,7 +296,7 @@
   background: #f9f5e8;
   box-shadow: 0 6px 20px #26423315;
 }
-.tool-dock-list button {
+.tool-dock-list .tool-item {
   display: grid;
   justify-items: center;
   align-content: start;
@@ -308,13 +308,11 @@
   border-radius: 9px;
   color: var(--ink);
   background: transparent;
-  cursor: pointer;
   font-size: .76rem;
   line-height: 1.25;
   font-weight: 720;
 }
-.tool-dock-list button[aria-pressed="true"] { background: #e4edca; }
-.tool-dock-list button:hover { background: #eeeeda; }
+.tool-dock-list .tool-item:hover { background: #eeeeda; }
 .tool-icon {
   width: 43px;
   height: 43px;
@@ -326,23 +324,10 @@
   box-shadow: 0 3px 8px #24392b12;
 }
 .tool-icon img { width: 26px; height: 26px; object-fit: contain; }
-.tool-description {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .1rem .7rem;
-  min-block-size: 3.6rem;
-  margin-block-start: .8rem;
-  color: var(--muted);
-  font-size: .91rem;
-}
-.tool-description bdi { color: var(--green); font-weight: 780; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 721px) {
   .tool-icon { transition: transform 190ms var(--ease-out); }
-  .tool-dock-list button[data-emphasis="0"] .tool-icon,
-  .tool-dock-list button:focus-visible .tool-icon { transform: translateY(-7px) scale(1.24); }
-  .tool-dock-list button[data-emphasis="1"] .tool-icon { transform: translateY(-3px) scale(1.1); }
+  .tool-dock-list .tool-item[data-emphasis="0"] .tool-icon { transform: translateY(-7px) scale(1.24); }
+  .tool-dock-list .tool-item[data-emphasis="1"] .tool-icon { transform: translateY(-3px) scale(1.1); }
 }
 
 .learning { padding-block: clamp(70px, 9vw, 130px); }
