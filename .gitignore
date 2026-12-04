@@ -1,0 +1,10 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+public/ali-kavoosi.jpg
+public/ali-kavoosi-cutout.webp
+public/ali-kavoosi-original-cutout.webp
+public/ali-kavoosi-portrait.webp
+.env*
+.vercel/
