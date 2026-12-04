@@ -262,7 +262,11 @@ export function ScrollArtwork() {
       const anatomy = brain ? weight("experience") + weight("insight") : 0;
       if (anatomy > .02 && brain) {
         context.save();
-        const scatter = splitStage.has(previous.name) ? next : previous;
+        const experience = frames.find(frame => frame.name === "experience");
+        const assembling = small && !still && experience && weight("experience") > 0
+          ? ease(-height * .55, -height * .02, scrollCenter - experience.scrollCenter)
+          : 1;
+        const scatter = assembling < 1 ? frames[0] : splitStage.has(previous.name) ? next : previous;
         const shapeFrame = splitStage.has(previous.name) && splitStage.has(next.name)
           ? { x, y, scaleX: mix(previous.scaleX, next.scaleX, amount) }
           : splitStage.has(previous.name) ? previous : next;
@@ -282,7 +286,8 @@ export function ScrollArtwork() {
           scaleX: scatter.scaleX,
           scaleY: scatter.scaleY,
           points: scatter.name === "hero" ? heroScatter : shapeFor(scatter.name),
-        }, anatomy * (1 - dissolve), width < 560);
+        }, anatomy * assembling * (1 - dissolve), width < 560, anatomy * (1 - dissolve));
+        surface.dataset.brainAssembly = assembling.toFixed(2);
         context.restore();
       }
 

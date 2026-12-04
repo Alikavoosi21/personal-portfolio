@@ -25,6 +25,7 @@ export function paintBrain(
   scatter: Scatter,
   weight: number,
   small: boolean,
+  opacityWeight = weight,
 ) {
   const cosine = Math.cos(view.yaw);
   const sine = Math.sin(view.yaw);
@@ -33,7 +34,7 @@ export function paintBrain(
   const sPitch = Math.sin(pitch);
   const interval = small ? 18 : 6;
   const pixel = small ? 1.32 : 1.57;
-  const fade = Math.min(1, weight * 1.18);
+  const fade = Math.min(1, opacityWeight * 1.18);
   const spread = view.scale * view.split;
   const halo = ctx.createRadialGradient(view.x, view.y, 15, view.x, view.y, view.scale * 1.6);
   halo.addColorStop(0, `rgba(154, 220, 154, ${.11 * fade})`);
