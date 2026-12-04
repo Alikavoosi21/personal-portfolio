@@ -19,11 +19,6 @@ export function ProjectGallery() {
       className="projects"
       id="projects"
       aria-labelledby="projects-heading"
-      onKeyDown={event => {
-        if (!(event.target instanceof HTMLButtonElement) || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
-        event.preventDefault();
-        advance(event.key === "ArrowLeft" ? 1 : -1);
-      }}
     >
       <div className="wrap">
         <div className="section-heading">
@@ -39,12 +34,26 @@ export function ProjectGallery() {
                   <p className="project-area">{project.area}</p>
                   <p className="project-period">{project.period}</p>
                   <p className="project-description">{project.description}</p>
+                  <div className="project-outcome">
+                    <span>خروجی کار</span>
+                    <strong>{project.outcome}</strong>
+                  </div>
+                  <details className="project-details">
+                    <summary>جزئیات تجربه</summary>
+                    <ul>
+                      {project.details.map(detail => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  </details>
                   {"link" in project && <a className="text-link" href={project.link.url}>{project.link.label}</a>}
                 </article>
               ))}
             </div>
 
-            <div className="gallery-controls">
+            <div className="gallery-controls" onKeyDown={event => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              advance(event.key === "ArrowLeft" ? 1 : -1);
+            }}>
               <button type="button" className="arrow-button" onClick={() => advance(-1)} aria-label="تجربهٔ کاری قبلی">
                 <i className="gallery-arrow gallery-arrow--right" aria-hidden="true"/>
               </button>
