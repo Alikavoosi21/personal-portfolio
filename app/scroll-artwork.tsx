@@ -262,13 +262,6 @@ export function ScrollArtwork() {
       const anatomy = brain ? weight("experience") + weight("insight") : 0;
       if (anatomy > .02 && brain) {
         context.save();
-        if (small && weight("experience") > weight("insight")) {
-          const copy = frames.find(frame => frame.name === "experience")?.copy;
-          const lowerEdge = Math.max(0, copy?.getBoundingClientRect().bottom ?? height);
-          context.beginPath();
-          context.rect(-width, lowerEdge + 12, width * 3, height * 2);
-          context.clip();
-        }
         const scatter = splitStage.has(previous.name) ? next : previous;
         const shapeFrame = splitStage.has(previous.name) && splitStage.has(next.name)
           ? { x, y, scaleX: mix(previous.scaleX, next.scaleX, amount) }
@@ -277,7 +270,9 @@ export function ScrollArtwork() {
         const dissolve = !still && next.name === "behavior" ? .52 * ease(.24, .64, progress) : 0;
         paintBrain(context, brain, {
           x: shapeFrame.x,
-          y: shapeFrame.y,
+          y: shapeFrame.y + (small && previous.name === "hero" && next.name === "experience"
+            ? Math.max(0, next.scrollCenter - scrollCenter) * (1 - amount)
+            : 0),
           scale: shapeFrame.scaleX * (1 - open * .10),
           yaw: mix(.99, .04, closeUp && !still ? ease(.10, .81, progress) : open),
           split: open * (width < 560 ? .31 : small ? .49 : .61),
